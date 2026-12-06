@@ -7,6 +7,8 @@ const totalTasks = document.getElementById("totalTasks");
 const pendingTasks = document.getElementById("pendingTasks");
 const completedTasks = document.getElementById("completedTasks");
 
+const searchInput = document.getElementById("searchInput");
+
 let currentFilter = "all";
 let editingTaskId = null;
 
@@ -41,12 +43,18 @@ function updateStats() {
 
 function renderTasks() {
     taskList.innerHTML = "";
+    const searchTerm = searchInput.value.trim().toLowerCase();
 
     const filteredTasks = tasks.filter(task => {
-        if (currentFilter === "pending") return !task.completed;
-        if (currentFilter === "completed") return task.completed;
-        return true;
-    });
+    const matchesFilter =
+        currentFilter === "all" ||
+        (currentFilter === "pending" && !task.completed) ||
+        (currentFilter === "completed" && task.completed);
+
+    const matchesSearch = task.text.toLowerCase().includes(searchTerm);
+
+    return matchesFilter && matchesSearch;
+});
 
     if (filteredTasks.length === 0) {
         taskList.innerHTML = '<p class="empty-message">No tasks found.</p>';
@@ -185,6 +193,8 @@ function cancelEdit() {
 }
 
 addTaskBtn.addEventListener("click", addTask);
+
+searchInput.addEventListener("input", renderTasks);
 
 taskInput.addEventListener("keydown", event => {
     if (event.key === "Enter") addTask();
