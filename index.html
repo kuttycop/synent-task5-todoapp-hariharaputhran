@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>TaskFlow</h2>
+            <nav>
+                <a href="#" data-filter="all" class="active">Dashboard</a>
+                <a href="#" data-filter="pending">My Tasks</a>
+                <a href="#" data-filter="completed">Completed</a>
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <h1>My Dashboard</h1>
+                <p>Manage your daily tasks efficiently.</p>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <h3>Total Tasks</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <p id="pendingTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+
+            </section>
+
+            <!-- Add Task -->
+            <section class="task-section">
+
+                <h2>My Tasks</h2>
+
+                <div class="task-input">
+                    <input type="text" id="taskInput" placeholder="Enter a new task...">
+
+                    <button id="addTaskBtn">Add Task</button>
+                </div>
+
+                <!-- Task List -->
+                <div id="taskList"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
