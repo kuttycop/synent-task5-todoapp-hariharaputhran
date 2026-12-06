@@ -408,3 +408,46 @@ input:focus-visible {
         font-size: 22px;
     }
 }
+
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.edit-btn,
+.save-btn,
+.cancel-btn {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.edit-btn,
+.save-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.cancel-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.edit-input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px;
+    border: 1px solid #2563eb;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.edit-form {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
